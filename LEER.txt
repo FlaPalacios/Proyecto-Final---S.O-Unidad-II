@@ -1,0 +1,4 @@
+Simulador de algoritmos de reemplazo de paginas
+
+Abrir index.html con doble clic (Chrome, Edge o Firefox). No necesita internet.
+Atajos: flechas izquierda/derecha = paso, espacio = reproducir, [ ] = bloque, flechas arriba/abajo = algoritmo, C = comparar, F = pantalla completa.
