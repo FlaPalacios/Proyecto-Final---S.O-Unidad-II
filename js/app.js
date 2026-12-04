@@ -18,6 +18,36 @@
     e.classList.add(cls);
   }
 
+  /* ---------- portada ---------- */
+  var pista = $('sliderPista');
+  ALGOS.forEach(function (a) {
+    var card = el('div', 'slider-card');
+    card.appendChild(el('h3', null, a.nombre));
+    card.appendChild(el('p', null, a.criterio + '.'));
+    var dl = el('dl');
+    dl.appendChild(el('dt', null, 'Dato que usa'));
+    dl.appendChild(el('dd', null, a.dato));
+    dl.appendChild(el('dt', null, 'Punto débil'));
+    dl.appendChild(el('dd', null, a.debil));
+    card.appendChild(dl);
+    pista.appendChild(card);
+  });
+  $('sliderNext').addEventListener('click', function () {
+    pista.scrollBy({ left: 300, behavior: 'smooth' });
+  });
+  $('sliderPrev').addEventListener('click', function () {
+    pista.scrollBy({ left: -300, behavior: 'smooth' });
+  });
+  $('btnEntrar').addEventListener('click', function () {
+    $('landing').hidden = true;
+    $('appView').hidden = false;
+  });
+  $('btnPortada').addEventListener('click', function () {
+    parar();
+    $('appView').hidden = true;
+    $('landing').hidden = false;
+  });
+
   var estado = { a: 0, s: 0, jugando: false, timer: null };
 
   /* ---------- construccion inicial ---------- */
@@ -314,11 +344,68 @@
   $('velo').addEventListener('click', function (e) { if (e.target === $('velo')) cerrarPanel(); });
 
   /* ---------- comparacion ---------- */
+  var METRICAS = {
+    fallos: { etq: 'Fallos totales', mejorAlto: false, val: function (a) { return a.total.fallos; }, fmt: function (v) { return String(v); } },
+    aciertos: { etq: 'Aciertos totales', mejorAlto: true, val: function (a) { return a.total.aciertos; }, fmt: function (v) { return String(v); } },
+    tasa: { etq: 'Tasa de fallos', mejorAlto: false, val: function (a) { return parseFloat(a.total.tasa.replace(',', '.')); }, fmt: function (v) { return v.toFixed(1).replace('.', ',') + ' %'; } },
+    escrituras: { etq: 'Escrituras a disco', mejorAlto: false, val: function (a) { return a.total.escrituras; }, fmt: function (v) { return String(v); } }
+  };
+  var comp = { metrica: 'fallos', vertical: false, sel: ALGOS.map(function () { return true; }) };
+
+  var compAlgosEl = $('compAlgos');
+  ALGOS.forEach(function (a, i) {
+    var lab = el('label', 'comp-chk');
+    var chk = document.createElement('input');
+    chk.type = 'checkbox';
+    chk.checked = true;
+    chk.addEventListener('change', function () {
+      comp.sel[i] = chk.checked;
+      $('compTodos').checked = comp.sel.every(Boolean);
+      construirComparacion();
+    });
+    lab.appendChild(chk);
+    lab.appendChild(el('span', null, a.nombre.replace(/ \(.*\)$/, '')));
+    compAlgosEl.appendChild(lab);
+  });
+  $('compTodos').addEventListener('change', function (e) {
+    var on = e.target.checked;
+    comp.sel = comp.sel.map(function () { return on; });
+    Array.prototype.forEach.call(compAlgosEl.querySelectorAll('input'), function (c) { c.checked = on; });
+    construirComparacion();
+  });
+  $('compMetrica').addEventListener('change', function (e) {
+    comp.metrica = e.target.value;
+    construirComparacion();
+  });
+  $('compOrient').addEventListener('click', function () {
+    comp.vertical = !comp.vertical;
+    $('compOrient').textContent = comp.vertical ? 'Gráfico horizontal' : 'Gráfico vertical';
+    $('compOrient').setAttribute('aria-pressed', String(comp.vertical));
+    $('barras').classList.toggle('vertical', comp.vertical);
+    $('compGrid').classList.toggle('comp-grid--vert', comp.vertical);
+    animarBarras();
+  });
+
+  function animarBarras() {
+    Array.prototype.forEach.call(document.querySelectorAll('.barra i'), function (i) {
+      if (comp.vertical) { i.style.width = ''; i.style.height = i.dataset.w; }
+      else { i.style.height = ''; i.style.width = i.dataset.w; }
+    });
+  }
+
   function construirComparacion() {
+    var m = METRICAS[comp.metrica];
+    var seleccionados = ALGOS.filter(function (a, i) { return comp.sel[i]; });
+    if (!seleccionados.length) seleccionados = ALGOS.slice();
+    var orden = seleccionados.slice().sort(function (x, y) {
+      return (m.mejorAlto ? m.val(y) - m.val(x) : m.val(x) - m.val(y)) || x.n - y.n;
+    });
+    var max = Math.max.apply(null, seleccionados.map(m.val));
+
+    $('compTituloBarras').textContent = m.etq + ' (3 marcos, 30 pasos)';
+
     var barras = $('barras');
     barras.innerHTML = '';
-    var orden = ALGOS.slice().sort(function (x, y) { return x.total.fallos - y.total.fallos || x.n - y.n; });
-    var max = Math.max.apply(null, ALGOS.map(function (a) { return a.total.fallos; }));
     orden.forEach(function (a) {
       var b = el('button', 'barra' + (a === OPT ? ' opt' : ''));
       b.type = 'button';
@@ -328,10 +415,10 @@
       var i = el('i');
       c.appendChild(i);
       b.appendChild(c);
-      b.appendChild(el('b', null, String(a.total.fallos)));
+      b.appendChild(el('b', null, m.fmt(m.val(a))));
       b.addEventListener('click', function () { cerrarComparacion(); elegir(ALGOS.indexOf(a)); });
       barras.appendChild(b);
-      i.dataset.w = (a.total.fallos / max * 100) + '%';
+      i.dataset.w = (max ? m.val(a) / max * 100 : 0) + '%';
     });
 
     var calor = $('calor');
@@ -353,20 +440,43 @@
       });
       calor.appendChild(el('span', 'tot', String(a.total.fallos)));
     });
+
+    var mejor = orden[0], peor = orden[orden.length - 1];
+    var prom = seleccionados.reduce(function (acc, a) { return acc + m.val(a); }, 0) / seleccionados.length;
+    var kpis = $('compKpis');
+    kpis.innerHTML = '';
+    [
+      ['Mejor', mejor.nombre.replace(/ \(.*\)$/, '') + ' · ' + m.fmt(m.val(mejor))],
+      ['Peor', peor.nombre.replace(/ \(.*\)$/, '') + ' · ' + m.fmt(m.val(peor))],
+      ['Promedio del grupo', m.fmt(prom)],
+      ['Algoritmos comparados', String(seleccionados.length) + ' de 12']
+    ].forEach(function (x) {
+      var c = el('div', 'comp-kpi');
+      c.appendChild(el('span', 'et', x[0]));
+      c.appendChild(el('span', 'va', x[1]));
+      kpis.appendChild(c);
+    });
+
+    if (!$('comparacion').hidden) animarBarras();
   }
   function abrirComparacion() {
     parar();
     $('comparacion').hidden = false;
-    setTimeout(function () {
-      Array.prototype.forEach.call(document.querySelectorAll('.barra i'), function (i) { i.style.width = i.dataset.w; });
-    }, 30);
+    setTimeout(animarBarras, 30);
   }
   function cerrarComparacion() {
     $('comparacion').hidden = true;
-    Array.prototype.forEach.call(document.querySelectorAll('.barra i'), function (i) { i.style.width = '0'; });
+    Array.prototype.forEach.call(document.querySelectorAll('.barra i'), function (i) { i.style.width = '0'; i.style.height = '0'; });
   }
   $('btnComparar').addEventListener('click', abrirComparacion);
   $('cerrarComp').addEventListener('click', cerrarComparacion);
+  $('toggleCalor').addEventListener('click', function () {
+    var mostrar = $('calor').style.display === 'none';
+    $('calor').style.display = mostrar ? '' : 'none';
+    this.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+    this.setAttribute('aria-expanded', String(mostrar));
+    $('compGrid').classList.toggle('comp-grid--full', !mostrar);
+  });
 
   /* ---------- controles ---------- */
   $('bSig').addEventListener('click', function () { parar(); siguiente(); });

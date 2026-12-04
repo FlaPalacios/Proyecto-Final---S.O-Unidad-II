@@ -4,13 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Algoritmos de reemplazo de páginas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<div class="app">
+
+<!-- Portada -->
+<section id="landing" class="landing">
+  <header class="landing-hero">
+    <span class="landing-sup">Sistemas Operativos · Gestión de memoria</span>
+    <h1>Simulador de algoritmos de reemplazo de páginas</h1>
+    <p class="landing-desc">Una plataforma interactiva para ver, paso a paso, cómo doce algoritmos clásicos deciden qué página sacar de memoria cuando se produce un fallo, comparar sus resultados y entender por qué unos fallan más que otros.</p>
+    <div class="landing-datos">
+      <div><b>12</b><span>algoritmos</span></div>
+      <div><b>30</b><span>accesos simulados</span></div>
+      <div><b>3</b><span>marcos de memoria</span></div>
+    </div>
+    <button id="btnEntrar" class="landing-cta" type="button">Probar algoritmos</button>
+  </header>
+
+  <section class="landing-slider" aria-label="Qué hace cada algoritmo">
+    <h2>Qué hace cada algoritmo</h2>
+    <div class="slider-wrap">
+      <button id="sliderPrev" class="slider-nav" type="button" aria-label="Anterior">‹</button>
+      <div id="sliderPista" class="slider-pista"></div>
+      <button id="sliderNext" class="slider-nav" type="button" aria-label="Siguiente">›</button>
+    </div>
+  </section>
+
+  <footer class="landing-pie">
+    <p>Universidad Andina del Cusco · Sistemas Operativos</p>
+    <p>Docente: Ing. Palomino Olivera Emilio</p>
+    <p>Estudiantes: Cardenas Carrasco Leonardo, Palacios Rozas Flavio Alejandro, Pantigoso Yepez Sebastian Gonzalo, Quintanilla Ascarza Gustavo Alejandro, Vitorino Duran Davis Shumager, Yabar Latorre Gonzalo Eduardo</p>
+  </footer>
+</section>
+
+<div class="app" id="appView" hidden>
 
   <aside class="lateral">
     <div class="marca">
+      <button id="btnPortada" class="marca-volver" type="button">← Portada</button>
       <span class="marca-sup">Sistemas Operativos</span>
       <h1>Algoritmos de reemplazo de páginas</h1>
       <span class="marca-inf">12 algoritmos · 30 accesos · 3 marcos</span>
@@ -108,13 +143,37 @@
       <h3>Comparación de los doce algoritmos</h3>
       <button id="cerrarComp" class="cerrar" type="button">Volver a la simulación</button>
     </header>
-    <div class="comp-grid">
+
+    <div class="comp-toolbar">
+      <label class="comp-campo">
+        <span>Comparar por</span>
+        <select id="compMetrica">
+          <option value="fallos">Fallos totales</option>
+          <option value="aciertos">Aciertos totales</option>
+          <option value="tasa">Tasa de fallos</option>
+          <option value="escrituras">Escrituras a disco</option>
+        </select>
+      </label>
+      <button id="compOrient" class="comp-btn" type="button" aria-pressed="false">Gráfico vertical</button>
+      <div class="comp-selector">
+        <span>Algoritmos</span>
+        <label class="comp-chk comp-todos"><input type="checkbox" id="compTodos" checked><span>Todos</span></label>
+        <div id="compAlgos" class="comp-algos"></div>
+      </div>
+    </div>
+
+    <div id="compKpis" class="comp-kpis"></div>
+
+    <div id="compGrid" class="comp-grid">
       <section>
-        <h4>Fallos totales (3 marcos, 30 pasos)</h4>
+        <h4 id="compTituloBarras">Fallos totales (3 marcos, 30 pasos)</h4>
         <div id="barras" class="barras"></div>
       </section>
       <section>
-        <h4>Fallos por bloque</h4>
+        <div class="comp-sec-head">
+          <h4>Fallos por bloque</h4>
+          <button id="toggleCalor" class="comp-btn chico" type="button" aria-expanded="true">Ocultar</button>
+        </div>
         <div id="calor" class="calor"></div>
       </section>
     </div>
