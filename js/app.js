@@ -471,9 +471,9 @@
   $('btnComparar').addEventListener('click', abrirComparacion);
   $('cerrarComp').addEventListener('click', cerrarComparacion);
   $('toggleCalor').addEventListener('click', function () {
-    var mostrar = $('calor').style.display === 'none';
-    $('calor').style.display = mostrar ? '' : 'none';
-    this.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+    var mostrar = $('seccionCalor').hidden;
+    $('seccionCalor').hidden = !mostrar;
+    this.textContent = mostrar ? 'Ocultar fallos por bloque' : 'Mostrar fallos por bloque';
     this.setAttribute('aria-expanded', String(mostrar));
     $('compGrid').classList.toggle('comp-grid--full', !mostrar);
   });

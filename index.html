@@ -45,8 +45,10 @@
 
   <aside class="lateral">
     <div class="marca">
-      <button id="btnPortada" class="marca-volver" type="button">← Portada</button>
-      <span class="marca-sup">Sistemas Operativos</span>
+      <button id="btnPortada" class="marca-volver" type="button">
+        <span class="volver-flecha">← Portada</span>
+        <span class="volver-sub">Sistemas Operativos</span>
+      </button>
       <h1>Algoritmos de reemplazo de páginas</h1>
       <span class="marca-inf">12 algoritmos · 30 accesos · 3 marcos</span>
     </div>
@@ -155,6 +157,7 @@
         </select>
       </label>
       <button id="compOrient" class="comp-btn" type="button" aria-pressed="false">Gráfico vertical</button>
+      <button id="toggleCalor" class="comp-btn" type="button" aria-expanded="true">Ocultar fallos por bloque</button>
       <div class="comp-selector">
         <span>Algoritmos</span>
         <label class="comp-chk comp-todos"><input type="checkbox" id="compTodos" checked><span>Todos</span></label>
@@ -169,11 +172,8 @@
         <h4 id="compTituloBarras">Fallos totales (3 marcos, 30 pasos)</h4>
         <div id="barras" class="barras"></div>
       </section>
-      <section>
-        <div class="comp-sec-head">
-          <h4>Fallos por bloque</h4>
-          <button id="toggleCalor" class="comp-btn chico" type="button" aria-expanded="true">Ocultar</button>
-        </div>
+      <section id="seccionCalor">
+        <h4>Fallos por bloque</h4>
         <div id="calor" class="calor"></div>
       </section>
     </div>

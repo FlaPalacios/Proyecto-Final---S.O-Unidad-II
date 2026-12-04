@@ -27,8 +27,10 @@ button, select { font: inherit; color: inherit; }
 /* ---------- lateral ---------- */
 .lateral { background: var(--lateral); border-right: 1px solid var(--linea); display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; }
 .marca { background: var(--indigo); padding: 22px 22px 20px; }
-.marca-volver { background: none; border: 0; padding: 0; margin-bottom: 10px; color: var(--indigo-claro); font-size: .78rem; cursor: pointer; display: block; }
-.marca-volver:hover { color: var(--texto); }
+.marca-volver { display: block; width: 100%; text-align: left; background: rgba(0, 0, 0, .18); border: 1px solid rgba(255, 255, 255, .16); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; cursor: pointer; }
+.marca-volver:hover { background: rgba(0, 0, 0, .32); border-color: var(--indigo-claro); }
+.marca-volver .volver-flecha { display: block; font-size: 1rem; font-weight: 700; color: var(--texto); }
+.marca-volver .volver-sub { display: block; margin-top: 2px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--indigo-claro); }
 .marca h1 { font-family: var(--serif); font-size: 1.28rem; line-height: 1.25; margin: 6px 0 10px; font-weight: 700; }
 .marca-sup { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--indigo-claro); }
 .marca-inf { font-size: .82rem; color: #cfcdea; }
@@ -182,12 +184,12 @@ button, select { font: inherit; color: inherit; }
 .barra:hover span.nom { color: var(--texto); }
 .barra:hover .carril i { background: var(--indigo-claro); }
 
-.barras.vertical { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; padding-top: 6px; }
-.barras.vertical .barra { grid-template-columns: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 76px; height: 230px; gap: 6px; }
+.barras.vertical { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 10px; padding-top: 6px; }
+.barras.vertical .barra { grid-template-columns: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 78px; height: 230px; gap: 6px; }
 .barras.vertical .barra b { order: 1; }
 .barras.vertical .barra .carril { order: 2; width: 30px; height: 160px; display: flex; align-items: flex-end; }
 .barras.vertical .barra .carril i { width: 100%; height: 0; transition: height .8s cubic-bezier(.2, .8, .3, 1); }
-.barras.vertical .barra span.nom { order: 3; font-size: .68rem; text-align: center; white-space: normal; width: 76px; line-height: 1.2; }
+.barras.vertical .barra span.nom { order: 3; font-size: .68rem; text-align: center; white-space: normal; width: 76px; line-height: 1.2; min-height: 2.4em; display: flex; align-items: flex-start; justify-content: center; }
 .calor { display: grid; grid-template-columns: 190px repeat(6, 1fr) 54px; gap: 4px; font-size: .95rem; }
 .calor .h { font-size: .72rem; letter-spacing: .1em; color: var(--tenue); text-transform: uppercase; padding: 4px 0; text-align: center; }
 .calor .nom { color: var(--tenue); padding: 7px 0; background: none; border: 0; text-align: left; cursor: pointer; }
@@ -198,9 +200,6 @@ button, select { font: inherit; color: inherit; }
 .comp-grid--full { grid-template-columns: 1fr; }
 .comp-grid--full .barras { grid-template-columns: repeat(3, 1fr); }
 .comp-grid--vert section:first-child { grid-column: 1 / -1; }
-.comp-sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.comp-sec-head h4 { margin: 0; }
-.comp-btn.chico { padding: 3px 10px; font-size: .72rem; }
 
 /* ---------- portada ---------- */
 .landing { max-width: 1100px; margin: 0 auto; padding: 60px 24px 30px; }
